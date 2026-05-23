@@ -62,6 +62,9 @@ where
 
 impl<ST: CertificateSignatureRecoverable> PeerDiscoveryConfig<ST> {
     fn validate_address_fields(mut self) -> Result<Self, &'static str> {
+        if self.ping_rate_limit_per_second == 0 {
+            return Err("ping_rate_limit_per_second must be greater than zero");
+        }
         let (self_address, self_tcp_port, self_udp_port) =
             parse_address_fields(&self.self_address, self.self_tcp_port, self.self_udp_port)?;
         self.self_address = self_address;
